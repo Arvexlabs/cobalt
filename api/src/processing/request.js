@@ -127,14 +127,22 @@ export function normalizeRequest(request) {
 }
 
 export function getIP(req, prefix = 56) {
-    const strippedIP = req.ip.replace(/^::ffff:/, '');
+    // Render routes public web-service traffic through Cloudflare.
+    // Cloudflare supplies CF-Connecting-IP with the visitor address;
+    // do not use the client-controlled leftmost X-Forwarded-For value.
+    const cloudflareIP = req.headers?.["cf-connecting-ip"];
+    const candidate = typeof cloudflareIP === "string" && !cloudflareIP.includes(",")
+        ? cloudflareIP.trim()
+        : req.ip;
+
+    const strippedIP = candidate.replace(/^::ffff:/, '');
     const ip = ipaddr.parse(strippedIP);
     if (ip.kind() === 'ipv4') {
-        return strippedIP;
+        return ip.toString();
     }
 
     const v6Bytes = ip.toByteArray();
-          v6Bytes.fill(0, prefix / 8);
+    v6Bytes.fill(0, prefix / 8);
 
     return ipaddr.fromByteArray(v6Bytes).toString();
 }
