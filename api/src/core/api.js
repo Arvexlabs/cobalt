@@ -180,7 +180,10 @@ export const runAPI = async (express, app, __dirname, isPrimary = true) => {
                 return fail(res, "error.api.auth.jwt.invalid");
             }
 
-            if (!jwt.verify(token, getIP(req, 32))) {
+            const jwtReason = jwt.diagnose(token, getIP(req, 32));
+            if (jwtReason !== "valid") {
+                // Diagnostic reason only; never log the token, IP address, or secrets.
+                console.warn(`[auth] JWT rejected: ${jwtReason}`);
                 return fail(res, "error.api.auth.jwt.invalid");
             }
 
