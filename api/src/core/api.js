@@ -222,7 +222,7 @@ export const runAPI = async (express, app, __dirname, isPrimary = true) => {
 
         const turnstileResult = await verifyTurnstileToken(
             turnstileResponse,
-            req.ip
+            getIP(req, 32)
         );
 
         if (!turnstileResult) {
