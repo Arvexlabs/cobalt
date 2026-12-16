@@ -19,6 +19,13 @@ WORKDIR /app
 
 COPY --from=build --chown=node:node /prod/api /app
 
+# Cobalt's version-info package reads these three Git metadata files at runtime.
+# Render's Docker build context does not include the .git directory.
+RUN mkdir -p /app/.git/logs \
+    && printf 'ref: refs/heads/main\\n' > /app/.git/HEAD \
+    && printf '[remote "origin"]\\n\\turl = https://github.com/Arvexlabs/cobalt.git\\n\\tfetch = +refs/heads/*:refs/remotes/origin/*\\n' > /app/.git/config \
+    && printf '0000000000000000000000000000000000000000 9d9dd1a379eb4b8b8a3d2824cc1a5c8e68bf7133 Docker Build <build@videovex.download> 0 +0000\\tcommit: Build metadata\\n' > /app/.git/logs/HEAD
+
 USER node
 
 EXPOSE 9000
