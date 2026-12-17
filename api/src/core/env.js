@@ -68,7 +68,9 @@ export const loadEnvs = (env = process.env) => {
         freebindCIDR: process.platform === 'linux' && env.FREEBIND_CIDR,
 
         corsWildcard: env.CORS_WILDCARD !== '0',
-        corsURL: env.CORS_URL,
+        corsURL: env.CORS_URLS
+            ? env.CORS_URLS.split(',').map(origin => origin.trim()).filter(Boolean)
+            : env.CORS_URL,
 
         cookiePath: env.COOKIE_PATH,
 
