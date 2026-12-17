@@ -51,6 +51,7 @@ this document is not final and will expand over time. feel free to improve it!
 |:------------------|:--------|:--------------------------------------|
 | CORS_WILDCARD     | `1`     | `0`                                   |
 | CORS_URL          |         | `https://web.url.example`             |
+| CORS_URLS         |         | `https://web.example,https://preview.example` |
 | TURNSTILE_SITEKEY |         | `1x00000000000000000000BB`            |
 | TURNSTILE_SECRET  |         | `1x0000000000000000000000000000000AA` |
 | JWT_SECRET        |         | see [details](#security)              |
